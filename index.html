@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Play — Frontend Roadmap</title>
+<style>
+:root{
+  --bg:#0A121C; --bg-2:#0e1826;
+  --surface:rgba(16,26,40,.86); --surface-2:rgba(22,34,50,.86);
+  --border:rgba(255,255,255,.08); --border-2:rgba(255,255,255,.14);
+  --text:#F3F1E8; --text-2:#A8B0B8; --text-3:#5C6670;
+  --accent:#F2B21E; --accent-2:#FFC94D;
+  --success:#2ECC71; --info:#3498DB; --danger:#E74C3C;
+  --purple:#9B59B6; --orange:#E67E22;
+  --fe:#2ECC71;
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:var(--accent);text-decoration:none}
+code,.mono{font-family:var(--mono);font-size:.92em}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:4px}
+
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--bg-2);border-right:1px solid var(--border);padding:20px 14px}
+.sidebar .brand{display:flex;align-items:center;gap:10px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.sidebar .brand .mark{width:30px;height:30px;border-radius:8px;background:var(--fe);display:grid;place-items:center;color:#0A121C;font-weight:800;font-size:12px;flex:none}
+.sidebar .brand h1{font-size:13px;font-weight:700;letter-spacing:.4px;line-height:1.2}
+.sidebar .brand .sub{font-size:9px;color:var(--text-3);letter-spacing:1.4px;text-transform:uppercase}
+.nav-label{font-size:9px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--text-3);padding:0 8px;margin:14px 0 6px}
+.nav a{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12px;color:var(--text-2);transition:120ms;margin-bottom:1px}
+.nav a:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.nav a.active{background:rgba(46,204,113,.12);color:var(--fe);font-weight:600}
+.nav a .dot{width:5px;height:5px;border-radius:50%;background:var(--text-3);flex:none}
+.nav a.active .dot{background:var(--fe)}
+
+.main{padding:28px 36px 60px;max-width:1180px}
+.mobile-nav-btn{display:none;position:fixed;top:10px;left:10px;z-index:50;width:40px;height:40px;border-radius:9px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-size:18px}
+
+.hero{margin-bottom:32px}
+.hero .kicker{font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--fe);margin-bottom:6px}
+.hero h1{font-size:34px;font-weight:800;letter-spacing:-.4px;line-height:1.1;margin-bottom:8px}
+.hero h1 span{color:var(--fe)}
+.hero p{font-size:14px;color:var(--text-2);max-width:660px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.stat{padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md)}
+.stat .stat-label{font-size:10px;color:var(--text-2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+.stat .stat-value{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.stat .stat-sub{font-size:10px;color:var(--text-3);margin-top:2px}
+.stat.fe .stat-value{color:var(--fe)}
+
+.section{margin-bottom:48px;scroll-margin-top:20px}
+.section-head{margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.section-head .kicker{font-size:9px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--fe);margin-bottom:4px}
+.section-head h2{font-size:22px;font-weight:700;letter-spacing:-.3px}
+.section-head p{color:var(--text-2);font-size:13px;margin-top:4px;max-width:640px}
+
+/* Directory tree */
+.tree{background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:var(--r-md);padding:16px 18px;font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--text-2);overflow-x:auto;white-space:pre}
+.tree .dir{color:var(--info);font-weight:600}
+.tree .file{color:var(--text)}
+.tree .note{color:var(--text-3);font-style:italic;font-family:var(--font)}
+.tree .new{color:var(--success);font-weight:600}
+.tree .root{color:var(--accent);font-weight:700}
+
+/* Route map */
+.routes{display:grid;gap:8px}
+.route{display:grid;grid-template-columns:180px 1fr auto;gap:14px;align-items:center;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm)}
+.route .r-path{font-family:var(--mono);font-size:11px;color:var(--fe);font-weight:600}
+.route .r-desc{font-size:12px;color:var(--text-2);line-height:1.5}
+.route .r-week{font-size:9px;font-weight:700;letter-spacing:.8px;padding:3px 8px;border-radius:4px;text-transform:uppercase;white-space:nowrap}
+.route .r-week.w1{background:rgba(52,152,219,.14);color:var(--info)}
+.route .r-week.w2{background:rgba(46,204,113,.14);color:var(--success)}
+
+/* API contract */
+.api-tables{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.api-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px}
+.api-panel h4{font-size:12px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.8px}
+.api-panel.read h4{color:var(--success)}
+.api-panel.write h4{color:var(--info)}
+.api-panel.block h4{color:var(--danger)}
+.api-panel ul{list-style:none;display:grid;gap:4px}
+.api-panel li{font-family:var(--mono);font-size:11px;color:var(--text-2);line-height:1.5}
+.api-panel li .tbl{color:var(--text);font-weight:600}
+.api-panel li .note{font-family:var(--font);color:var(--text-3);font-size:10px;font-style:italic;margin-left:6px}
+
+.rpc-ref{display:grid;gap:10px}
+.rpc-ref-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px;border-left:3px solid var(--info)}
+.rpc-ref-item h4{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--info);margin-bottom:6px}
+.rpc-ref-item .sig{font-family:var(--mono);font-size:10.5px;color:var(--text-2);background:rgba(0,0,0,.3);padding:6px 8px;border-radius:4px;margin-bottom:6px;overflow-x:auto;white-space:pre;line-height:1.5}
+.rpc-ref-item .sig .kw{color:var(--purple)}
+.rpc-ref-item .sig .fn{color:var(--info)}
+.rpc-ref-item .sig .str{color:var(--success)}
+.rpc-ref-item .err{font-size:10.5px;color:var(--danger);line-height:1.5}
+
+/* Types */
+.type-block{background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px;font-family:var(--mono);font-size:11px;line-height:1.65;color:var(--text-2);overflow-x:auto;white-space:pre;margin-bottom:10px}
+.type-block .tk{color:var(--purple)}
+.type-block .tn{color:var(--info);font-weight:600}
+.type-block .ts{color:var(--success)}
+.type-block .tc{color:var(--text-3);font-style:italic}
+
+/* Components */
+.comp-groups{display:grid;gap:12px}
+.comp-group{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px}
+.comp-group h4{font-size:12px;font-weight:700;color:var(--fe);margin-bottom:10px;text-transform:uppercase;letter-spacing:.8px;display:flex;align-items:center;gap:8px}
+.comp-group h4 .c-count{font-size:10px;color:var(--text-3);font-weight:500;letter-spacing:0;text-transform:none}
+.comp-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px}
+.comp-item{padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--r-sm);font-family:var(--mono);font-size:10.5px;color:var(--text-2)}
+.comp-item .c-name{color:var(--text);font-weight:600}
+.comp-item .c-desc{font-family:var(--font);font-size:10px;color:var(--text-3);margin-top:2px;line-height:1.4}
+
+/* Tokens */
+.tokens-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.token{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px}
+.token .sw{width:100%;height:32px;border-radius:4px;margin-bottom:6px;border:1px solid var(--border)}
+.token .tk-name{font-family:var(--mono);font-size:10px;color:var(--text);font-weight:600}
+.token .tk-val{font-family:var(--mono);font-size:9.5px;color:var(--text-3);margin-top:2px}
+
+/* Day cards */
+.day{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);margin-bottom:10px;overflow:hidden}
+.day-head{width:100%;padding:14px 16px;display:flex;align-items:center;gap:12px;text-align:left}
+.day-num{width:42px;height:42px;border-radius:9px;background:rgba(46,204,113,.12);color:var(--fe);display:grid;place-items:center;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;flex:none;border:1px solid rgba(46,204,113,.28)}
+.day-title{flex:1;min-width:0}
+.day-title h4{font-size:14px;font-weight:600;margin-bottom:2px}
+.day-title p{font-size:11px;color:var(--text-2);line-height:1.4}
+.day-tag{font-size:9px;font-weight:800;letter-spacing:.8px;padding:3px 8px;border-radius:4px;text-transform:uppercase;flex:none}
+.day-tag.build{background:rgba(46,204,113,.14);color:var(--fe)}
+.day-tag.test{background:rgba(155,89,182,.14);color:var(--purple)}
+.day-tag.integration{background:rgba(243,156,18,.14);color:var(--orange)}
+.chev{color:var(--text-3);font-size:13px;flex:none;transition:transform 200ms}
+.day.expanded .chev{transform:rotate(180deg)}
+.day-body{padding:0 16px 16px;display:none}
+.day.expanded .day-body{display:block}
+
+.task-list{list-style:none;display:grid;gap:6px;margin-top:6px}
+.task-list li{font-size:12px;color:var(--text-2);line-height:1.55;padding:8px 10px;background:rgba(255,255,255,.025);border-radius:var(--r-sm);border-left:2px solid var(--fe);display:flex;gap:8px;align-items:flex-start}
+.task-list li .tsk-ico{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--text-3);flex:none;margin-top:3px}
+.task-list li strong{color:var(--text);font-weight:600}
+.task-list li code{font-family:var(--mono);font-size:10px;background:rgba(0,0,0,.3);padding:1px 4px;border-radius:3px;color:var(--accent)}
+.file-ref{font-family:var(--mono);font-size:10px;color:var(--info);background:rgba(52,152,219,.1);padding:1px 5px;border-radius:3px;font-weight:500}
+
+.milestone{margin-top:12px;padding:10px 12px;background:rgba(46,204,113,.06);border:1px solid rgba(46,204,113,.22);border-radius:var(--r-sm);display:flex;gap:10px;align-items:flex-start}
+.milestone .ms-label{font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--fe);padding:2px 6px;border-radius:3px;background:rgba(46,204,113,.14);flex:none;margin-top:2px}
+.milestone p{font-size:12px;color:var(--text-2);line-height:1.5}
+.milestone p strong{color:var(--text)}
+
+.mock-note{padding:12px 14px;background:rgba(243,156,18,.06);border:1px solid rgba(243,156,18,.25);border-radius:var(--r-sm);font-size:12px;color:var(--text-2);line-height:1.5;margin-bottom:12px}
+.mock-note strong{color:var(--orange)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:240px;z-index:40;transform:translateX(-100%);transition:transform 200ms}
+  .sidebar.open{transform:none}
+  .mobile-nav-btn{display:grid;place-items:center}
+  .main{padding:64px 18px 50px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .api-tables{grid-template-columns:1fr}
+  .route{grid-template-columns:1fr;gap:6px}
+}
+@media (max-width:640px){
+  .hero h1{font-size:24px}
+  .stats{grid-template-columns:1fr}
+  .day-head{flex-wrap:wrap}
+  .day-tag{order:3;margin-left:54px}
+}
+@media print{
+  .sidebar,.mobile-nav-btn{display:none}
+  .layout{grid-template-columns:1fr}
+  .main{padding:0}
+  .day-body{display:block!important}
+  body{background:#fff;color:#000}
+  :root{--bg:#fff;--surface:#fff;--text:#000;--text-2:#333;--border:#ccc;--fe:#008800;--accent:#cc6600;--info:#0066cc}
+}
+</style>
+</head>
+<body>
+
+<button class="mobile-nav-btn" id="mobileNavBtn">☰</button>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="mark">FE</div>
+      <div><h1>Frontend Roadmap</h1><div class="sub">Power Play · 14+7 Days</div></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-label">Overview</div>
+      <a href="#overview" class="active"><span class="dot"></span>Plan summary</a>
+      <div class="nav-label">Blueprints</div>
+      <a href="#directory"><span class="dot"></span>Directory structure</a>
+      <a href="#routes"><span class="dot"></span>Route map</a>
+      <div class="nav-label">Backend contract</div>
+      <a href="#api"><span class="dot"></span>Tables + RPCs</a>
+      <a href="#types"><span class="dot"></span>Data types</a>
+      <div class="nav-label">Assets</div>
+      <a href="#components"><span class="dot"></span>Component library</a>
+      <a href="#tokens"><span class="dot"></span>Design tokens</a>
+      <div class="nav-label">Schedule</div>
+      <a href="#week1"><span class="dot"></span>Week 1 · Days 1–7</a>
+      <a href="#week2"><span class="dot"></span>Week 2 · Days 8–14</a>
+      <a href="#week3"><span class="dot"></span>Week 3 · Testing</a>
+      <div class="nav-label">Reference</div>
+      <a href="#mock"><span class="dot"></span>Mock strategy</a>
+      <a href="#qa"><span class="dot"></span>QA checklist</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <!-- HERO -->
+    <section class="hero" id="overview">
+      <div class="kicker">Frontend · 14 build days + 7 test days</div>
+      <h1>Frontend Roadmap<br><span>Build without guessing</span></h1>
+      <p>You are the frontend developer. You will build every UI screen in the prototype against a real Supabase backend. The backend developer finishes in 3 days. This document has the exact directory structure, route map, API contract, data types, and component library so you never build blind.</p>
+      <div class="stats">
+        <div class="stat fe"><div class="stat-label">Build days</div><div class="stat-value">14</div><div class="stat-sub">Week 1 + Week 2</div></div>
+        <div class="stat"><div class="stat-label">Test days</div><div class="stat-value">7</div><div class="stat-sub">Week 3</div></div>
+        <div class="stat"><div class="stat-label">Routes</div><div class="stat-value">14</div><div class="stat-sub">12 game + auth + onboarding</div></div>
+        <div class="stat"><div class="stat-label">Components</div><div class="stat-value">40+</div><div class="stat-sub">from prototype</div></div>
+      </div>
+    </section>
+
+    <!-- DIRECTORY -->
+    <section class="section" id="directory">
+      <div class="section-head">
+        <div class="kicker">Section 01</div>
+        <h2>Directory structure</h2>
+        <p>Create every file below. This is the exact layout. <span style="color:var(--success);font-weight:600">Green</span> files are new from this spec; <span style="color:var(--text);font-weight:600">white</span> files are where you put prototype code. Do not invent new folders.</p>
+      </div>
+      <div class="tree"><span class="root">power-play-web/</span>
+├── <span class="dir">app/</span>
+│   ├── <span class="dir">(auth)/</span>
+│   │   ├── <span class="file">layout.tsx</span>              <span class="note"># centered auth shell</span>
+│   │   ├── <span class="file">login/page.tsx</span>
+│   │   └── <span class="file">register/page.tsx</span>
+│   ├── <span class="dir">(onboarding)/</span>
+│   │   ├── <span class="file">layout.tsx</span>              <span class="note"># session check + redirect</span>
+│   │   ├── <span class="file">assessment/page.tsx</span>       <span class="note"># 4 questions → submit_assessment RPC</span>
+│   │   ├── <span class="file">life-goal/page.tsx</span>        <span class="note"># 5 life goals</span>
+│   │   └── <span class="file">character/page.tsx</span>        <span class="note"># name + appearance + insert</span>
+│   ├── <span class="dir">(game)/</span>
+│   │   ├── <span class="file">layout.tsx</span>              <span class="note"># HUD shell (TopBar, BottomBar, Needs)</span>
+│   │   ├── <span class="file">dashboard/page.tsx</span>
+│   │   ├── <span class="file">hub/page.tsx</span>             <span class="note"># R3F canvas</span>
+│   │   ├── <span class="file">banking/page.tsx</span>
+│   │   ├── <span class="file">business/page.tsx</span>
+│   │   ├── <span class="file">pathway/page.tsx</span>          <span class="note"># missions / progression</span>
+│   │   ├── <span class="file">vote/page.tsx</span>
+│   │   ├── <span class="file">receipt/page.tsx</span>
+│   │   ├── <span class="file">results/page.tsx</span>
+│   │   ├── <span class="file">policy/page.tsx</span>
+│   │   ├── <span class="dir">historical/</span>
+│   │   │   ├── <span class="file">invite/page.tsx</span>
+│   │   │   ├── <span class="file">mission/page.tsx</span>
+│   │   │   └── <span class="file">return/page.tsx</span>
+│   │   ├── <span class="file">progression/page.tsx</span>
+│   │   └── <span class="file">settings/page.tsx</span>
+│   ├── <span class="file">globals.css</span>                 <span class="note"># tailwind + design tokens</span>
+│   ├── <span class="file">layout.tsx</span>                  <span class="note"># root layout, font, providers</span>
+│   └── <span class="file">page.tsx</span>                    <span class="note"># redirect to /login or /dashboard</span>
+│
+├── <span class="dir">components/</span>
+│   ├── <span class="dir">hud/</span>
+│   │   ├── <span class="new">TopBar.tsx</span>                <span class="note"># clock, name, identity badge, wallet</span>
+│   │   ├── <span class="new">BottomBar.tsx</span>             <span class="note"># location pill, ctx action, tablet btn</span>
+│   │   ├── <span class="new">NeedsWidget.tsx</span>           <span class="note"># 8-bar vitals, collapsible</span>
+│   │   ├── <span class="new">IdentityBadge.tsx</span>          <span class="note"># civilian | historical</span>
+│   │   ├── <span class="new">AuthorityCard.tsx</span>          <span class="note"># formal vs informal</span>
+│   │   └── <span class="new">WorldLabel.tsx</span>             <span class="note"># Drei &lt;Html&gt; wrapper</span>
+│   ├── <span class="dir">primitives/</span>
+│   │   ├── <span class="new">Button.tsx</span>                 <span class="note"># primary, secondary, ghost, danger, historical</span>
+│   │   ├── <span class="new">Panel.tsx</span>                 <span class="note"># surface + border + shadow</span>
+│   │   ├── <span class="new">Chip.tsx</span>                  <span class="note"># party-a, party-b, gold, lapo, nepo</span>
+│   │   ├── <span class="new">Badge.tsx</span>                 <span class="note"># available, progress, done</span>
+│   │   ├── <span class="new">Meter.tsx</span>                 <span class="note"># track + fill, variants</span>
+│   │   └── <span class="new">Toast.tsx</span>                 <span class="note"># ok | bad | info</span>
+│   ├── <span class="dir">cards/</span>
+│   │   ├── <span class="new">StatCard.tsx</span>               <span class="note"># label, value, sparkline</span>
+│   │   ├── <span class="new">TransactionRow.tsx</span>        <span class="note"># txn_code, desc, amount, status</span>
+│   │   ├── <span class="new">BusinessCard.tsx</span>          <span class="note"># name, type, manager, profit</span>
+│   │   ├── <span class="new">ManagerRow.tsx</span>            <span class="note"># name, type, status</span>
+│   │   ├── <span class="new">CandidateCard.tsx</span>         <span class="note"># avatar, party, manifesto, vote btn</span>
+│   │   ├── <span class="new">ResultRow.tsx</span>             <span class="note"># candidate + animated vote bar</span>
+│   │   ├── <span class="new">PolicyCard.tsx</span>            <span class="note"># title, desc, impact chips</span>
+│   │   ├── <span class="new">PartyCard.tsx</span>             <span class="note"># logo, name, member count</span>
+│   │   ├── <span class="new">MemberRow.tsx</span>             <span class="note"># avatar, name, role badge</span>
+│   │   └── <span class="new">LadderStep.tsx</span>            <span class="note"># progression step</span>
+│   ├── <span class="dir">modals/</span>
+│   │   ├── <span class="new">ConfirmModal.tsx</span>          <span class="note"># title, body, actions</span>
+│   │   ├── <span class="new">InvitationModal.tsx</span>       <span class="note"># historical invite</span>
+│   │   └── <span class="new">TransitionModal.tsx</span>       <span class="note"># atomic transition confirm</span>
+│   ├── <span class="dir">three/</span>
+│   │   ├── <span class="new">Hub.tsx</span>                   <span class="note"># &lt;Canvas&gt; + lighting + camera</span>
+│   │   ├── <span class="new">Building.tsx</span>              <span class="note"># box mesh, click handler</span>
+│   │   └── <span class="new">Ground.tsx</span>                <span class="note"># plane + grid helper</span>
+│   └── <span class="dir">forms/</span>
+│       ├── <span class="new">Input.tsx</span>                 <span class="note"># label, input, error</span>
+│       ├── <span class="new">Select.tsx</span>                <span class="note"># styled select</span>
+│       └── <span class="new">Chips.tsx</span>                 <span class="note"># multi-select chips</span>
+│
+├── <span class="dir">lib/</span>
+│   ├── <span class="dir">supabase/</span>
+│   │   ├── <span class="new">client.ts</span>                 <span class="note"># createBrowserClient()</span>
+│   │   └── <span class="new">types.ts</span>                  <span class="note"># GENERATED by backend — don't edit</span>
+│   ├── <span class="dir">api/</span>
+│   │   ├── <span class="new">auth.ts</span>                   <span class="note"># signUp, signIn, signOut, getSession</span>
+│   │   ├── <span class="new">character.ts</span>              <span class="note"># read, insert, update</span>
+│   │   ├── <span class="new">assessment.ts</span>             <span class="note"># submit_assessment RPC</span>
+│   │   ├── <span class="new">needs.ts</span>                  <span class="note"># read + update own</span>
+│   │   ├── <span class="new">wallet.ts</span>                 <span class="note"># read wallet + transactions</span>
+│   │   ├── <span class="new">transfer.ts</span>               <span class="note"># create_transfer RPC</span>
+│   │   ├── <span class="new">business.ts</span>               <span class="note"># CRUD + appoint_manager RPC</span>
+│   │   ├── <span class="new">election.ts</span>               <span class="note"># cast_vote RPC + get_election_results</span>
+│   │   ├── <span class="new">policy.ts</span>                 <span class="note"># enact_policy RPC</span>
+│   │   ├── <span class="new">historical.ts</span>             <span class="note"># assign + complete RPCs</span>
+│   │   └── <span class="new">save.ts</span>                   <span class="note"># save_states read/write</span>
+│   ├── <span class="dir">store/</span>
+│   │   ├── <span class="new">player.ts</span>                 <span class="note"># Zustand: current character</span>
+│   │   ├── <span class="new">ui.ts</span>                     <span class="note"># Zustand: modals, toasts</span>
+│   │   └── <span class="new">needs.ts</span>                  <span class="note"># client-side decay state</span>
+│   ├── <span class="dir">hooks/</span>
+│   │   ├── <span class="new">useCharacter.ts</span>
+│   │   ├── <span class="new">useNeeds.ts</span>
+│   │   ├── <span class="new">useElection.ts</span>
+│   │   └── <span class="new">useRealtime.ts</span>            <span class="note"># presence channel</span>
+│   └── <span class="dir">utils/</span>
+│       ├── <span class="new">format.ts</span>                 <span class="note"># currency, dates</span>
+│       └── <span class="new">constants.ts</span>              <span class="note"># life goals, policy IDs, party colors</span>
+│
+├── <span class="dir">public/</span>
+│   ├── <span class="file">logo.svg</span>
+│   ├── <span class="file">favicon.ico</span>
+│   └── <span class="dir">assets/</span>                     <span class="note"># HDRI, textures, GLBs</span>
+│
+├── <span class="file">middleware.ts</span>                  <span class="note"># session check, redirect unauth</span>
+├── <span class="file">tailwind.config.ts</span>             <span class="note"># extended with design tokens</span>
+├── <span class="file">tsconfig.json</span>
+├── <span class="file">package.json</span>
+├── <span class="file">.env.local.example</span>             <span class="note"># NEXT_PUBLIC_SUPABASE_URL + ANON_KEY</span>
+└── <span class="file">README.md</span></div>
+    </section>
+
+    <!-- ROUTES -->
+    <section class="section" id="routes">
+      <div class="section-head">
+        <div class="kicker">Section 02</div>
+        <h2>Route map</h2>
+        <p>Every route you must build. The <code>week</code> tag tells you which day the route must be live by.</p>
+      </div>
+      <div class="routes">
+        <div class="route"><div class="r-path">/login</div><div class="r-desc">Email + password sign in. Toast on error. Redirect to /dashboard on success.</div><span class="r-week w1">W1 · D1</span></div>
+        <div class="route"><div class="r-path">/register</div><div class="r-desc">Create account. On success, redirect to /assessment. Note: <strong>no character is created here</strong> — that's later.</div><span class="r-week w1">W1 · D1</span></div>
+        <div class="route"><div class="r-path">/assessment</div><div class="r-desc">4 questions. Progress bar. After the 4th, call <code>submit_assessment</code> RPC. Show result card: LAPO or NEPO. Then redirect to /life-goal.</div><span class="r-week w1">W1 · D2</span></div>
+        <div class="route"><div class="r-path">/life-goal</div><div class="r-desc">5 cards (Career, Business, Political, Education, Religious). One selection. Update <code>characters.life_goal</code>. Then /character.</div><span class="r-week w1">W1 · D2</span></div>
+        <div class="route"><div class="r-path">/character</div><div class="r-desc">Name + 6 appearance presets. On submit, insert into <code>characters</code>, insert into <code>needs</code> (defaults), insert into <code>wallets</code> (LAPO or NEPO values based on classification). Redirect /dashboard.</div><span class="r-week w1">W1 · D2</span></div>
+        <div class="route"><div class="r-path">/dashboard</div><div class="r-desc">Hero card, 4 stat cards, authority row, active pathway, elections, recent activity. All from real DB.</div><span class="r-week w1">W1 · D3</span></div>
+        <div class="route"><div class="r-path">/hub</div><div class="r-desc">R3F canvas with 4 buildings, orbit camera, clickable labels. Needs widget. HUD bars.</div><span class="r-week w1">W1 · D4</span></div>
+        <div class="route"><div class="r-path">/banking</div><div class="r-desc">4 tabs: Accounts (read wallets), Transfer (create_transfer RPC), History (read transactions), ATMs (stub).</div><span class="r-week w1">W1 · D5</span></div>
+        <div class="route"><div class="r-path">/business</div><div class="r-desc">Business list, create modal, manager capacity 0/3, appointment modal → appoint_manager RPC.</div><span class="r-week w1">W1 · D6</span></div>
+        <div class="route"><div class="r-path">/pathway</div><div class="r-desc">Mission list (static + editable). Continue mission button. This replaces the prototype's <code>/campaign</code>.</div><span class="r-week w2">W2 · D8</span></div>
+        <div class="route"><div class="r-path">/vote</div><div class="r-desc">Candidates from <code>candidates</code> table joined with <code>parties</code>. Vote button → confirm modal → <code>cast_vote</code> RPC. On success → /receipt.</div><span class="r-week w2">W2 · D8</span></div>
+        <div class="route"><div class="r-path">/receipt</div><div class="r-desc">Vote receipt card showing <code>receipt</code> ID from RPC return. No re-vote allowed.</div><span class="r-week w2">W2 · D8</span></div>
+        <div class="route"><div class="r-path">/results</div><div class="r-desc">Read from <code>get_election_results</code> RPC. Animated vote bars. Winner banner when all counted.</div><span class="r-week w2">W2 · D9</span></div>
+        <div class="route"><div class="r-path">/policy</div><div class="r-desc">3 policy cards from <code>policies</code> table. Selection → enact_policy RPC. Show new approval.</div><span class="r-week w2">W2 · D9</span></div>
+        <div class="route"><div class="r-path">/historical/invite</div><div class="r-desc">Invitation card. Accept → assign_historical RPC. Decline → return to hub.</div><span class="r-week w2">W2 · D11</span></div>
+        <div class="route"><div class="r-path">/historical/mission</div><div class="r-desc">Gold-bordered HUD. Assignment code, mission panel, objectives. Complete/Fail buttons → complete_historical RPC.</div><span class="r-week w2">W2 · D11</span></div>
+        <div class="route"><div class="r-path">/historical/return</div><div class="r-desc">Return report from complete_historical RPC. Revenue, obligations, manager activity, events. Confirm button → /dashboard.</div><span class="r-week w2">W2 · D11</span></div>
+        <div class="route"><div class="r-path">/progression</div><div class="r-desc">Ladder from "Ordinary civilian" to "National opportunity". Formal authority vs informal influence cards.</div><span class="r-week w2">W2 · D12</span></div>
+        <div class="route"><div class="r-path">/settings</div><div class="r-desc">Theme, opacity, save (write to <code>save_states</code>), sign out.</div><span class="r-week w2">W2 · D12</span></div>
+      </div>
+    </section>
+
+    <!-- API CONTRACT -->
+    <section class="section" id="api">
+      <div class="section-head">
+        <div class="kicker">Section 03</div>
+        <h2>Backend contract reference</h2>
+        <p>What you can read directly, what you must not touch, and the 8 RPCs you must call. <strong>Copy this section to your team's wiki.</strong></p>
+      </div>
+
+      <div class="api-tables">
+        <div class="api-panel read">
+          <h4>Tables you read directly (SELECT via RLS)</h4>
+          <ul>
+            <li><span class="tbl">characters</span><span class="note">own only</span></li>
+            <li><span class="tbl">assessments</span><span class="note">own only</span></li>
+            <li><span class="tbl">needs</span><span class="note">own only</span></li>
+            <li><span class="tbl">wallets</span><span class="note">own only</span></li>
+            <li><span class="tbl">transactions</span><span class="note">own wallet</span></li>
+            <li><span class="tbl">businesses</span><span class="note">own only</span></li>
+            <li><span class="tbl">business_finances</span><span class="note">own businesses</span></li>
+            <li><span class="tbl">managers</span><span class="note">own appointments</span></li>
+            <li><span class="tbl">parties</span><span class="note">all (public)</span></li>
+            <li><span class="tbl">elections</span><span class="note">all (public)</span></li>
+            <li><span class="tbl">candidates</span><span class="note">all (public)</span></li>
+            <li><span class="tbl">policies</span><span class="note">all (public)</span></li>
+            <li><span class="tbl">historical_assignments</span><span class="note">own only</span></li>
+            <li><span class="tbl">save_states</span><span class="note">own only</span></li>
+          </ul>
+        </div>
+        <div class="api-panel block">
+          <h4>Tables you MUST NOT access directly</h4>
+          <ul>
+            <li><span class="tbl">votes</span><span class="note">read via get_election_results RPC only</span></li>
+            <li><span class="tbl">audit_log</span><span class="note">never — server only</span></li>
+            <li><span class="tbl">rate_limits</span><span class="note">never — server only</span></li>
+            <li><span class="tbl">accounts</span><span class="note">read via supabase.auth.getUser()</span></li>
+          </ul>
+          <p style="font-size:11px;color:var(--text-3);margin-top:8px;line-height:1.5;font-style:italic">If your code ever calls <code>.from('votes')</code> or <code>.from('audit_log')</code>, you are doing it wrong. Use the RPC. The RLS will return 0 rows and you will waste an hour debugging.</p>
+        </div>
+      </div>
+
+      <div class="api-panel write" style="margin-bottom:16px">
+        <h4>Tables you write directly (INSERT/UPDATE via RLS)</h4>
+        <ul style="grid-template-columns:repeat(2,1fr);display:grid">
+          <li><span class="tbl">characters</span><span class="note">insert own (once) · update name, appearance, life_goal, office, approval, reputation (never classification)</span></li>
+          <li><span class="tbl">needs</span><span class="note">insert own (once) · update own (client-side decay, sync on session end)</span></li>
+          <li><span class="tbl">businesses</span><span class="note">insert own · update own</span></li>
+          <li><span class="tbl">save_states</span><span class="note">insert own · update own (save_game)</span></li>
+        </ul>
+      </div>
+
+      <h3 style="font-size:14px;font-weight:700;margin:20px 0 10px;color:var(--text)">The 8 RPCs (all calls via <code>supabase.rpc(name, args)</code>)</h3>
+      <div class="rpc-ref">
+
+        <div class="rpc-ref-item">
+          <h4>cast_vote</h4>
+          <div class="sig"><span class="kw">await</span> supabase.rpc(<span class="str">'cast_vote'</span>, {
+  p_election_id: <span class="fn">string</span>,   <span class="tc">// from elections table</span>
+  p_candidate_id: <span class="fn">string</span>   <span class="tc">// from candidates table</span>
+})
+<span class="tc">// → { data: { success: true, vote_id, receipt: "V-XXXXXXXX" }, error }</span></div>
+          <div class="err">Errors: "Election not open" · "Already voted in this election" · "No active character" · "Rate limit exceeded"</div>
+        </div>
+
+        <div class="rpc-ref-item">
+          <h4>submit_assessment</h4>
+          <div class="sig"><span class="kw">await</span> supabase.rpc(<span class="str">'submit_assessment'</span>, {
+  p_answers: { q1: <span class="str">'LAPO'|'NEPO'</span>, q2: ..., q3: ..., q4: ... }
+})
+<span class="tc">// → { data: { classification: 'LAPO'|'NEPO', assessment_id }, error }</span></div>
+          <div class="err">Errors: "Assessment already submitted"</div>
+        </div>
+
+        <div class="rpc-ref-item">
+          <h4>create_transfer</h4>
+          <div class="sig"><span class="kw">await</span> supabase.rpc(<span class="str">'create_transfer'</span>, {
+  p_amount: <span class="fn">number</span>,
+  p_destination: <span class="fn">string</span>,
+  p_note: <span class="fn">string</span>
+})
+<span class="tc">// → { data: { success: true, txn_code: "TXN-XXXXXX" }, error }</span></div>
+          <div class="err">Errors: "Insufficient balance" · "Amount exceeds limit (₦200,000)" · "Rate limit exceeded"</div>
+        </div>
+
+        <div class="rpc-ref-item">
+          <h4>appoint_manager</h4>
+          <div class="sig"><span class="kw">await</span> supabase.rpc(<span class="str">'appoint_manager'</span>, {
+  p_business_id: <span class="fn">string</span>,
+  p_manager_type: <span class="str">'npc'|'player'</span>,
+  p_manager_name: <span class="fn">string</span>
+})
+<span class="tc">// → { data: { success: true, manager_id }, error }</span></div>
+          <div class="err">Errors: "Manager at capacity (3/3)" · "Business not owned by you"</div>
+        </div>
+
+        <div class="rpc-ref-item">
+          <h4>assign_historical</h4>
+          <div class="sig"><span class="kw">await</span> supabase.rpc(<span class="str">'assign_historical'</span>, {
+  p_mission_id: <span class="str">'first_mandate'</span>  <span class="tc">// hardcoded for 2-week build</span>
+})
+<span class="tc">// → { data: { success: true, assignment_id, code: "Pto V XXX" }, error }</span></div>
+          <div class="err">Errors: "Already on a historical assignment" · "Not eligible"</div>
+        </div>
+
+        <div class="rpc-ref-item">
+          <h4>complete_historical</h4>
+          <div class="sig"><span class="kw">await</span> supabase.rpc(<span class="str">'complete_historical'</span>, {
+  p_assignment_id: <span class="fn">string</span>,
+  p_outcome: <span class="str">'completed'|'failed'</span>
+})
+<span class="tc">// → { data: { success: true, report: { revenue, obligations, events } }, error }</span></div>
+          <div class="err">Errors: "Assignment not active for you"</div>
+        </div>
+
+        <div class="rpc-ref-item">
+          <h4>enact_policy</h4>
+          <div class="sig"><span class="kw">await</span> supabase.rpc(<span class="str">'enact_policy'</span>, {
+  p_policy_id: <span class="str">'education'|'taxes'|'healthcare'</span>
+})
+<span class="tc">// → { data: { success: true, new_approval: 63 }, error }</span></div>
+          <div class="err">Errors: "Not in office" · "Policy already enacted"</div>
+        </div>
+
+        <div class="rpc-ref-item">
+          <h4>get_election_results</h4>
+          <div class="sig"><span class="kw">await</span> supabase.rpc(<span class="str">'get_election_results'</span>, {
+  p_election_id: <span class="fn">string</span>
+})
+<span class="tc">// → { data: {
+//     results: [{ candidate_id, candidate_name, party_name,
+//                 party_color, votes, percentage }],
+//     total_votes: number,
+//     leader_id: string }, error }</span></div>
+          <div class="err">No errors — read-only aggregation.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TYPES -->
+    <section class="section" id="types">
+      <div class="section-head">
+        <div class="kicker">Section 04</div>
+        <h2>Data types</h2>
+        <p>These are the shapes you receive from Supabase. The backend will generate <code>lib/supabase/types.ts</code> on Day 1 and commit it — use those types. This section is the quick reference for what each shape looks like.</p>
+      </div>
+
+      <div class="type-block"><span class="tc">// From lib/supabase/types.ts — use these directly</span>
+<span class="tk">type</span> <span class="tn">Character</span> = {
+  id: <span class="fn">string</span>
+  account_id: <span class="fn">string</span>
+  name: <span class="fn">string</span>
+  appearance: { skin: <span class="fn">string</span>; outfit: <span class="fn">string</span> }
+  classification: <span class="str">'LAPO' | 'NEPO'</span>
+  life_goal: <span class="str">'Career' | 'Business' | 'Political' | 'Education' | 'Religious & Community'</span>
+  is_active: <span class="fn">boolean</span>
+  office: <span class="fn">string</span> | <span class="fn">null</span>
+  approval: <span class="fn">number</span>
+  reputation: <span class="fn">number</span>
+  created_at: <span class="fn">string</span>
+}
+
+<span class="tk">type</span> <span class="tn">Wallet</span> = {
+  character_id: <span class="fn">string</span>
+  cash: <span class="fn">number</span>
+  bank: <span class="fn">number</span>
+}
+
+<span class="tk">type</span> <span class="tn">Needs</span> = {
+  character_id: <span class="fn">string</span>
+  hunger: <span class="fn">number</span>
+  water: <span class="fn">number</span>
+  sleep: <span class="fn">number</span>
+  hygiene: <span class="fn">number</span>
+  fun: <span class="fn">number</span>
+  social: <span class="fn">number</span>
+  relationships: <span class="fn">number</span>
+  wellbeing: <span class="fn">number</span>
+}
+
+<span class="tk">type</span> <span class="tn">Transaction</span> = {
+  id: <span class="fn">string</span>
+  wallet_id: <span class="fn">string</span>
+  txn_code: <span class="fn">string</span>            <span class="tc">// "TXN-8F2A9C" — always show this in UI</span>
+  type: <span class="str">'transfer' | 'deposit' | 'withdrawal' | 'payment'</span>
+  amount: <span class="fn">number</span>
+  direction: <span class="str">'in' | 'out'</span>
+  source: <span class="fn">string</span>
+  destination: <span class="fn">string</span>
+  status: <span class="str">'pending' | 'completed' | 'failed'</span>
+  related_entity: <span class="fn">string</span> | <span class="fn">null</span>
+  created_at: <span class="fn">string</span>
+}
+
+<span class="tk">type</span> <span class="tn">Business</span> = {
+  id: <span class="fn">string</span>
+  character_id: <span class="fn">string</span>
+  name: <span class="fn">string</span>
+  type: <span class="fn">string</span>
+  location: <span class="fn">string</span>
+  status: <span class="str">'setup' | 'active' | 'suspended' | 'closed'</span>
+}
+
+<span class="tk">type</span> <span class="tn">Manager</span> = {
+  id: <span class="fn">string</span>
+  character_id: <span class="fn">string</span>
+  business_id: <span class="fn">string</span>
+  manager_type: <span class="str">'npc' | 'player'</span>
+  manager_name: <span class="fn">string</span>
+  status: <span class="str">'active' | 'ended'</span>
+  appointed_at: <span class="fn">string</span>
+  ended_at: <span class="fn">string</span> | <span class="fn">null</span>
+}</div>
+    </section>
+
+    <!-- COMPONENTS -->
+    <section class="section" id="components">
+      <div class="section-head">
+        <div class="kicker">Section 05</div>
+        <h2>Component library</h2>
+        <p>Every component exists in the prototype HTML. <strong>Port them, do not redesign them.</strong> The prototype is the source of truth for visuals. This section lists what you must build and where it goes.</p>
+      </div>
+      <div class="comp-groups">
+
+        <div class="comp-group">
+          <h4>Primitives <span class="c-count">6 components</span></h4>
+          <div class="comp-items">
+            <div class="comp-item"><div class="c-name">Button.tsx</div><div class="c-desc">variants: primary, secondary, ghost, danger, historical, block, icon. states: default, hover, disabled, loading</div></div>
+            <div class="comp-item"><div class="c-name">Panel.tsx</div><div class="c-desc">surface + border + shadow. Props: padding, hoverable</div></div>
+            <div class="comp-item"><div class="c-name">Chip.tsx</div><div class="c-desc">variants: party-a, party-b, party-c, party-ind, gold, lapo, nepo</div></div>
+            <div class="comp-item"><div class="c-name">Badge.tsx</div><div class="c-desc">variants: available, progress, done, lapo, nepo</div></div>
+            <div class="comp-item"><div class="c-name">Meter.tsx</div><div class="c-desc">track + fill. fill variants: gold, warn, danger, info. Props: label, value, max</div></div>
+            <div class="comp-item"><div class="c-name">Toast.tsx</div><div class="c-desc">type: ok, bad, info. Auto-dismiss 3s. Slide up animation</div></div>
+          </div>
+        </div>
+
+        <div class="comp-group">
+          <h4>HUD <span class="c-count">6 components</span></h4>
+          <div class="comp-items">
+            <div class="comp-item"><div class="c-name">TopBar.tsx</div><div class="c-desc">clock · name · identity badge · wallet · online count · settings btn</div></div>
+            <div class="comp-item"><div class="c-name">BottomBar.tsx</div><div class="c-desc">location pill · primary CTA · map · tablet · bag icons</div></div>
+            <div class="comp-item"><div class="c-name">NeedsWidget.tsx</div><div class="c-desc">8 vitals bars. Collapsible. Paused state for historical mode</div></div>
+            <div class="comp-item"><div class="c-name">IdentityBadge.tsx</div><div class="c-desc">civilian (muted) | historical (gold border)</div></div>
+            <div class="comp-item"><div class="c-name">AuthorityCard.tsx</div><div class="c-desc">formal authority (badge) vs informal influence (text)</div></div>
+            <div class="comp-item"><div class="c-name">WorldLabel.tsx</div><div class="c-desc">Drei &lt;Html&gt; wrapper. Fade beyond 30 units</div></div>
+          </div>
+        </div>
+
+        <div class="comp-group">
+          <h4>Cards <span class="c-count">10 components</span></h4>
+          <div class="comp-items">
+            <div class="comp-item"><div class="c-name">StatCard.tsx</div><div class="c-desc">label · value · sparkline svg</div></div>
+            <div class="comp-item"><div class="c-name">TransactionRow.tsx</div><div class="c-desc">txn_code (monospace) · desc + sub · amount · status</div></div>
+            <div class="comp-item"><div class="c-name">BusinessCard.tsx</div><div class="c-desc">name · type · manager · profit · status</div></div>
+            <div class="comp-item"><div class="c-name">ManagerRow.tsx</div><div class="c-desc">name · type badge (NPC/player) · status</div></div>
+            <div class="comp-item"><div class="c-name">CandidateCard.tsx</div><div class="c-desc">avatar · name · party chip · manifesto · vote btn</div></div>
+            <div class="comp-item"><div class="c-name">ResultRow.tsx</div><div class="c-desc">candidate + animated vote bar + percentage + count</div></div>
+            <div class="comp-item"><div class="c-name">PolicyCard.tsx</div><div class="c-desc">title · description · impact chips (approval + budget)</div></div>
+            <div class="comp-item"><div class="c-name">PartyCard.tsx</div><div class="c-desc">logo · name · ideology · member count · join btn</div></div>
+            <div class="comp-item"><div class="c-name">MemberRow.tsx</div><div class="c-desc">avatar · name · role badge</div></div>
+            <div class="comp-item"><div class="c-name">LadderStep.tsx</div><div class="c-desc">state: done | current | locked. Node + title + subtitle</div></div>
+          </div>
+        </div>
+
+        <div class="comp-group">
+          <h4>Modals <span class="c-count">3 components</span></h4>
+          <div class="comp-items">
+            <div class="comp-item"><div class="c-name">ConfirmModal.tsx</div><div class="c-desc">title · body · actions (cancel / confirm). Used for vote, transfer, leave party</div></div>
+            <div class="comp-item"><div class="c-name">InvitationModal.tsx</div><div class="c-desc">historical invite. Crest, kicker, features grid, accept/decline</div></div>
+            <div class="comp-item"><div class="c-name">TransitionModal.tsx</div><div class="c-desc">atomic transition confirm. Shows civilian state will be saved</div></div>
+          </div>
+        </div>
+
+        <div class="comp-group">
+          <h4>Three (R3F) <span class="c-count">3 components</span></h4>
+          <div class="comp-items">
+            <div class="comp-item"><div class="c-name">Hub.tsx</div><div class="c-desc">&lt;Canvas&gt; · lighting · orbit camera · composition of buildings</div></div>
+            <div class="comp-item"><div class="c-name">Building.tsx</div><div class="c-desc">box mesh · label · onClick → navigate. Props: position, color, label, route</div></div>
+            <div class="comp-item"><div class="c-name">Ground.tsx</div><div class="c-desc">large plane · optional grid helper</div></div>
+          </div>
+        </div>
+
+        <div class="comp-group">
+          <h4>Forms <span class="c-count">3 components</span></h4>
+          <div class="comp-items">
+            <div class="comp-item"><div class="c-name">Input.tsx</div><div class="c-desc">label · input · error message · invalid state</div></div>
+            <div class="comp-item"><div class="c-name">Select.tsx</div><div class="c-desc">styled native select with label</div></div>
+            <div class="comp-item"><div class="c-name">Chips.tsx</div><div class="c-desc">multi-select chips, single-select mode too</div></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TOKENS -->
+    <section class="section" id="tokens">
+      <div class="section-head">
+        <div class="kicker">Section 06</div>
+        <h2>Design tokens</h2>
+        <p>Copy from the prototype's <code>:root</code> block into <code>tailwind.config.ts</code> and <code>globals.css</code>. Never hardcode a color in a component.</p>
+      </div>
+      <div class="tokens-grid">
+        <div class="token"><div class="sw" style="background:#0A121C"></div><div class="tk-name">--bg-deep</div><div class="tk-val">#0A121C</div></div>
+        <div class="token"><div class="sw" style="background:rgba(10,18,28,.86)"></div><div class="tk-name">--surface</div><div class="tk-val">rgba(10,18,28,.86)</div></div>
+        <div class="token"><div class="sw" style="background:rgba(20,30,44,.94)"></div><div class="tk-name">--surface-hover</div><div class="tk-val">rgba(20,30,44,.94)</div></div>
+        <div class="token"><div class="sw" style="background:rgba(255,255,255,.10)"></div><div class="tk-name">--border</div><div class="tk-val">rgba(255,255,255,.10)</div></div>
+        <div class="token"><div class="sw" style="background:#F3F1E8"></div><div class="tk-name">--text</div><div class="tk-val">#F3F1E8</div></div>
+        <div class="token"><div class="sw" style="background:#A8B0B8"></div><div class="tk-name">--text-2</div><div class="tk-val">#A8B0B8</div></div>
+        <div class="token"><div class="sw" style="background:#5C6670"></div><div class="tk-name">--text-3</div><div class="tk-val">#5C6670</div></div>
+        <div class="token"><div class="sw" style="background:#F2B21E"></div><div class="tk-name">--accent</div><div class="tk-val">#F2B21E</div></div>
+        <div class="token"><div class="sw" style="background:#FFC94D"></div><div class="tk-name">--accent-hover</div><div class="tk-val">#FFC94D</div></div>
+        <div class="token"><div class="sw" style="background:#2ECC71"></div><div class="tk-name">--success</div><div class="tk-val">#2ECC71</div></div>
+        <div class="token"><div class="sw" style="background:#F39C12"></div><div class="tk-name">--warning</div><div class="tk-val">#F39C12</div></div>
+        <div class="token"><div class="sw" style="background:#E74C3C"></div><div class="tk-name">--danger</div><div class="tk-val">#E74C3C</div></div>
+        <div class="token"><div class="sw" style="background:#3498DB"></div><div class="tk-name">--info</div><div class="tk-val">#3498DB</div></div>
+        <div class="token"><div class="sw" style="background:#9B59B6"></div><div class="tk-name">--party-4</div><div class="tk-val">#9B59B6</div></div>
+        <div class="token"><div class="sw" style="background:#D4AF37"></div><div class="tk-name">--historical</div><div class="tk-val">#D4AF37</div></div>
+      </div>
+      <p style="font-size:12px;color:var(--text-2);margin-top:12px;line-height:1.6">Spacing: <code>--s1:4px</code> through <code>--s8:32px</code>. Radius: <code>--r-sm:8px</code>, <code>--r-md:12px</code>, <code>--r-lg:16px</code>. Font: <code>Inter, system-ui</code>. Mono: <code>ui-monospace, SFMono-Regular</code>. Easing: <code>cubic-bezier(.16,1,.3,1)</code>. Shadow panel: <code>0 8px 24px rgba(0,0,0,.35)</code>. Shadow modal: <code>0 16px 48px rgba(0,0,0,.5)</code>.</p>
+    </section>
+
+    <!-- WEEK 1 -->
+    <section class="section" id="week1">
+      <div class="section-head">
+        <div class="kicker">Section 07 · Days 1–7</div>
+        <h2>Week 1 — Foundation UI</h2>
+        <p>Real auth, real character, real dashboard, real 3D hub, real banking, real business. Every screen exists and works against the backend.</p>
+      </div>
+
+      <div class="mock-note">
+        <strong>Mock strategy for Day 1–2.</strong> The backend is being built in parallel. Your Day 1 tasks can use the published <code>CONTRACTS.md</code> and generated <code>types.ts</code>. Create <code>lib/api/mock.ts</code> that returns hardcoded data matching the types. Swap to real calls on Day 3 when the backend is live.
+      </div>
+
+      <div class="day" data-week="w1">
+        <button class="day-head">
+          <span class="day-num">D1</span>
+          <div class="day-title"><h4>Scaffold + auth UI + deploy empty</h4><p>Next.js, tokens, Tailwind, middleware, login/register pages, first Vercel deploy.</p></div>
+          <span class="day-tag build">Build</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Scaffold Next.js 14</strong> with TypeScript, Tailwind, App Router. Install: <code>@supabase/supabase-js</code>, <code>@react-three/fiber</code>, <code>@react-three/drei</code>, <code>zustand</code>, <code>lucide-react</code>. Create <span class="file-ref">.env.local</span> with the backend's staging URL and anon key.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Design tokens.</strong> Copy the <code>:root</code> block from the prototype into <span class="file-ref">globals.css</span>. Extend <span class="file-ref">tailwind.config.ts</span> with colors, spacing, radius, shadows. Create utility classes: <code>panel</code>, <code>chip</code>, <code>badge</code>, <code>meter</code>, <code>btn</code>.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Supabase client.</strong> <span class="file-ref">lib/supabase/client.ts</span> using <code>createBrowserClient</code>. Import types from <span class="file-ref">lib/supabase/types.ts</span> (backend generates this on their Day 1).</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Middleware.</strong> <span class="file-ref">middleware.ts</span> checks session. Unauthenticated → <code>/login</code>. Authenticated on auth route → <code>/dashboard</code>.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Route groups.</strong> Create <span class="file-ref">app/(auth)/layout.tsx</span> (centered shell), <span class="file-ref">app/(onboarding)/layout.tsx</span> (session check), <span class="file-ref">app/(game)/layout.tsx</span> (HUD shell).</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Login page.</strong> <span class="file-ref">app/(auth)/login/page.tsx</span>. Split layout (hero left, form right). Email + password. On submit, <code>signInWithPassword</code>. On success → <code>/dashboard</code>. Toast on error.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Register page.</strong> <span class="file-ref">app/(auth)/register/page.tsx</span>. Same shell, plus name field. On submit, <code>signUp</code>. On success → <code>/assessment</code>. <strong>Do not</strong> create a character here — that's the next step.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Deploy.</strong> Push to GitHub, connect Vercel, deploy staging. Verify login page loads. Verify middleware redirects work.</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Milestone</span><p>A user can sign up, sign in, and be redirected to a protected route. Staging URL is live.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w1">
+        <button class="day-head">
+          <span class="day-num">D2</span>
+          <div class="day-title"><h4>Onboarding flow — assessment, life goal, character</h4><p>Three screens. Each updates the DB. Flow ends at dashboard.</p></div>
+          <span class="day-tag build">Build</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Assessment page.</strong> <span class="file-ref">app/(onboarding)/assessment/page.tsx</span>. 4 questions, one at a time with progress bar. Each option has a score (LAPO or NEPO). Track scores locally. After 4th, call <code>submit_assessment</code> RPC. Show result card (LAPO/NEPO) with non-judgmental copy: "This is your starting circumstance. You can change it."</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Life goal page.</strong> <span class="file-ref">app/(onboarding)/life-goal/page.tsx</span>. 5 cards (Career, Business, Political, Education, Religious). On selection, <code>UPDATE characters SET life_goal = $1 WHERE id = $2</code>. Redirect to <code>/character</code>.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Character page.</strong> <span class="file-ref">app/(onboarding)/character/page.tsx</span>. Name input, 6 appearance presets (from prototype). On submit: <code>INSERT INTO characters</code> (name, appearance, life_goal), <code>INSERT INTO needs</code> (defaults), <code>INSERT INTO wallets</code> (values based on classification from DB). Redirect to <code>/dashboard</code>.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Flow guard.</strong> If user lands on <code>/dashboard</code> without a character, redirect to <code>/assessment</code>. If character exists but no assessment, redirect to <code>/assessment</code>. This prevents broken states.</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Milestone</span><p>New signup completes: auth → assessment → life goal → character → dashboard. All data persists.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w1">
+        <button class="day-head">
+          <span class="day-num">D3</span>
+          <div class="day-title"><h4>Dashboard + needs widget</h4><p>Hero card, stat cards, authority cards, needs widget. All real data.</p></div>
+          <span class="day-tag build">Build</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Port HUD components.</strong> <span class="file-ref">TopBar.tsx</span>, <span class="file-ref">IdentityBadge.tsx</span>, <span class="file-ref">NeedsWidget.tsx</span>. From prototype. These are the shell for all game pages.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Dashboard data hook.</strong> <span class="file-ref">hooks/useCharacter.ts</span>. Fetches: character, wallet, needs, businesses count, recent audit (via backend's activity view or direct query if exposed).</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Hero card.</strong> Name, party chip, classification chip, life goal chip, influence meter, reputation meter. From <code>characters</code> + <code>wallets</code>.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Stat row.</strong> Cash, Bank, Businesses, Approval. From <code>wallets</code> + <code>businesses</code> count + <code>characters.approval</code>. Each <code>StatCard</code> with sparkline (static or from a 7-day query if backend exposes it).</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Authority cards.</strong> Two <span class="file-ref">AuthorityCard</span> components. Formal authority from <code>characters.office</code> (null = "None — Citizen"). Informal influence: hardcoded for now, e.g. "Local network · 12 contacts".</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Needs widget.</strong> Fetches <code>needs</code> row. Displays 8 bars. Collapsible. Subscribe to <code>useNeeds</code> hook that decays client-side every 5 seconds. Sync back to DB on session end (beforeunload or every 60s).</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Active pathway card.</strong> Static from <code>life_goal</code>. "Career — starting as an entry-level professional". Progress bar (static 14%).</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Milestone</span><p>Dashboard shows real character data. Needs decay visibly. All values reflect what's in Supabase.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w1">
+        <button class="day-head">
+          <span class="day-num">D4</span>
+          <div class="day-title"><h4>3D hub (R3F)</h4><p>Canvas, 4 buildings, clickable labels, HUD overlay. The visual centerpiece.</p></div>
+          <span class="day-tag build">Build</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>R3F canvas.</strong> <span class="file-ref">components/three/Hub.tsx</span>. <code>&lt;Canvas&gt;</code> with camera at <code>[0, 5, 10]</code>, <code>OrbitControls</code> from Drei, one <code>DirectionalLight</code> (warm white), one <code>AmbientLight</code> (0.4 intensity).</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Ground plane.</strong> <span class="file-ref">Ground.tsx</span>. Large plane at y=0, color <code>#b99a6b</code>. Optional grid helper for placement.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>4 buildings.</strong> <span class="file-ref">Building.tsx</span>. Simple boxes with different colors: Party HQ (blue <code>#3d5a80</code>), Government House (<code>#8d99ae</code>), Election Commission (<code>#2b6f5e</code>), Rally Ground (brown). Positions per prototype.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>World labels.</strong> <span class="file-ref">WorldLabel.tsx</span> wraps Drei <code>&lt;Html&gt;</code>. Position above each building. Click → navigate to route (<code>/vote</code>, <code>/banking</code>, etc). Fade beyond 30 units.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>HUD overlay.</strong> <span class="file-ref">app/(game)/hub/page.tsx</span>. Absolute-positioned <code>TopBar</code>, <code>BottomBar</code>, <code>NeedsWidget</code> over the canvas. No UI inside the 3D scene except labels.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Fallback.</strong> If R3F rendering is blocked or slow on Day 4, keep the CSS 3D from the prototype as <span class="file-ref">components/hub/CssHub.tsx</span> and note it as Phase 2 swap. Do not let 3D block other systems.</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Milestone</span><p>3D hub renders 4 buildings with clickable labels. HUD sits correctly over the canvas. Last day 3D is touched in Week 1.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w1">
+        <button class="day-head">
+          <span class="day-num">D5</span>
+          <div class="day-title"><h4>Banking UI</h4><p>Accounts, transfer, history, ATMs. Real transfer via RPC.</p></div>
+          <span class="day-tag build">Build</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Banking page.</strong> <span class="file-ref">app/(game)/banking/page.tsx</span>. Four tabs (use local state, not URL). Default: Accounts.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Accounts tab.</strong> Read <code>wallets</code> (own) and show cash + bank balances. Card for "First Republic Bank" (bank balance) and "Cash" (cash balance). Daily limit bar (static 200,000, fill = amount used today).</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Transfer tab.</strong> Form: recipient, amount, note. Submit → <code>create_transfer</code> RPC. On success: toast with <code>txn_code</code>, disable submit, refresh accounts. On error: toast with the error message from the RPC.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>History tab.</strong> <span class="file-ref">TransactionRow.tsx</span>. Query <code>transactions</code> where wallet_id = own wallet. Order by created_at desc. Display <code>txn_code</code>, description, amount (green if in, white if out), status badge.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>ATMs tab.</strong> Static card with 2 ATM locations. Withdraw button toasts "Withdrawal requires 2FA in this build". This is honest and it works.</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Milestone</span><p>Transfer works end to end. History shows the new transaction with its TXN ID. Balance updates in real time.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w1">
+        <button class="day-head">
+          <span class="day-num">D6</span>
+          <div class="day-title"><h4>Business UI</h4><p>List, create, manager appointment, capacity indicator, alerts.</p></div>
+          <span class="day-tag build">Build</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Business page.</strong> <span class="file-ref">app/(game)/business/page.tsx</span>. Header with "+ New business" button. Manager capacity card at top: "X / 3". Business list below.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Business list.</strong> Query <code>businesses</code> where character_id = own. Each row: <span class="file-ref">BusinessCard</span> showing name, type, location, manager name (join from managers table), profit (from business_finances).</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Create business modal.</strong> Name, type select, location select. On submit: <code>INSERT INTO businesses</code>. Also <code>INSERT INTO business_finances</code> with 0/0. Refresh list.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Manager appointment modal.</strong> Pick business, pick manager type (NPC/player radio), pick manager name. Submit → <code>appoint_manager</code> RPC. On "Manager at capacity (3/3)" error: toast that exact message. Refresh capacity counter.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Alerts panel.</strong> Static card with two alert cards. Text must say "for review", not "wrongdoing". This is a compliance requirement.</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Milestone</span><p>Player creates a business, appoints 3 managers. 4th appointment is rejected by server. Capacity counter shows 3/3.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w1">
+        <button class="day-head">
+          <span class="day-num">D7</span>
+          <div class="day-title"><h4>Buffer + integration</h4><p>Full flow, fix blockers, tag v0.1.0-week1.</p></div>
+          <span class="day-tag integration">Integration</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Full flow test.</strong> Signup → assessment → life goal → character → dashboard → hub → banking → business. Every step must work against the real backend.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Fix blockers.</strong> Any P0 bug discovered during flow test.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Deploy staging.</strong> Tag <code>v0.1.0-week1</code>. Write a 1-page status note.</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Week 1 gate</span><p>All Week 1 screens work against real backend. Staging deployed. Ready for Week 2 systems.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEK 2 -->
+    <section class="section" id="week2">
+      <div class="section-head">
+        <div class="kicker">Section 08 · Days 8–14</div>
+        <h2>Week 2 — Systems UI</h2>
+        <p>Voting, results, policy, business detail, historical mode, progression. Every remaining prototype screen wired to real data. Production deploy.</p>
+      </div>
+
+      <div class="day" data-week="w2">
+        <button class="day-head">
+          <span class="day-num">D8</span>
+          <div class="day-title"><h4>Voting + receipt</h4><p>Candidate cards, vote confirmation modal, cast_vote RPC, receipt page.</p></div>
+          <span class="day-tag build">Build</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Vote page.</strong> <span class="file-ref">app/(game)/vote/page.tsx</span>. Query <code>candidates</code> joined with <code>parties</code> for the open election. Render <span class="file-ref">CandidateCard</span> for each: avatar, name, party chip, manifesto, vote button.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Confirm modal.</strong> <span class="file-ref">ConfirmModal.tsx</span>. Title: "Confirm your vote". Body: "You are voting for [Name]. One vote per election. This cannot be undone." Actions: Cancel / Confirm Vote.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>cast_vote call.</strong> On confirm, call RPC. On success, store <code>receipt</code> in state, navigate to <code>/receipt</code>. On error, toast the exact message ("Already voted", "Election not open").</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Receipt page.</strong> <span class="file-ref">app/(game)/receipt/page.tsx</span>. Show check icon, "Vote recorded", the receipt ID in large monospace, timestamp. Two buttons: "View live results" → <code>/results</code>, "Back to Dashboard".</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Milestone</span><p>Full voting flow works. Double vote is rejected by server. Receipt persists.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w2">
+        <button class="day-head">
+          <span class="day-num">D9</span>
+          <div class="day-title"><h4>Results + policy</h4><p>Live results from RPC, animated vote bars, winner banner, policy enactment.</p></div>
+          <span class="day-tag build">Build</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Results page.</strong> <span class="file-ref">app/(game)/results/page.tsx</span>. Call <code>get_election_results</code> RPC. Render <span class="file-ref">ResultRow</span> for each candidate with animated vote bar (width transitions from 0 to actual percentage over 800ms). Highlight leader with gold border.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Winner banner.</strong> When <code>total_votes > 0</code> and result is final, show winner banner. "Form Government" button → <code>/policy</code>.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Policy page.</strong> <span class="file-ref">app/(game)/policy/page.tsx</span>. Query <code>policies</code>. Render 3 <span class="file-ref">PolicyCard</span> components. Selection highlights card. Enact button becomes enabled.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>enact_policy call.</strong> Confirm modal → RPC. On success: hide policy cards, show result card with updated approval meter from <code>new_approval</code> return. Toast "Policy enacted".</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Milestone</span><p>Full election cycle playable. Policy decision updates approval in DB. Winner banner works.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w2">
+        <button class="day-head">
+          <span class="day-num">D10</span>
+          <div class="day-title"><h4>Business detail drawer</h4><p>Full business breakdown — revenue, expenses, profit, manager performance, fire/replace.</p></div>
+          <span class="day-tag build">Build</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Business detail modal.</strong> Click any business card → open modal with tabs: Overview, Manager, Alerts.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Overview tab.</strong> Revenue, expenses, profit/loss from <code>business_finances</code>. Show growth vs last 7 days (static or from data).</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Manager tab.</strong> Current manager from <code>managers</code> where status=active. Show type badge, appointed date. Buttons: Fire, Replace.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Fire / Replace.</strong> Fire = update <code>managers.status = 'ended'</code>, <code>ended_at = now()</code> (direct UPDATE via RLS or a new RPC if backend added one). Replace = open appointment modal again.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Alerts tab.</strong> Static for now. "Unusual stock purchase — review with manager" + "Manager slot free" notice.</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Milestone</span><p>Business dashboard reflects real data. Manager capacity accurate. Fire manager works.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w2">
+        <button class="day-head">
+          <span class="day-num">D11</span>
+          <div class="day-title"><h4>Historical mode</h4><p>Invitation → atomic transition → mission → return report.</p></div>
+          <span class="day-tag build">Build</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Invitation page.</strong> <span class="file-ref">app/(game)/historical/invite/page.tsx</span>. <span class="file-ref">InvitationModal</span> with crest, kicker, lead paragraph, 3 feature cards. Accept button → <code>assign_historical</code> RPC. Decline button → back to hub.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Transition confirm.</strong> <span class="file-ref">TransitionModal</span>. "Your civilian character will be saved... This is atomic." Confirm → RPC. On success, navigate to <code>/historical/mission</code>.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Mission page.</strong> <span class="file-ref">app/(game)/historical/mission/page.tsx</span>. Gold-bordered HUD (override <code>--accent</code> to gold). <span class="file-ref">IdentityBadge</span> shows "HISTORICAL". Assignment code displayed. <span class="file-ref">NeedsWidget</span> shows "Paused — Historical Mode". Mission panel with objectives. Complete + Fail buttons → <code>complete_historical</code> RPC.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Return report.</strong> <span class="file-ref">app/(game)/historical/return/page.tsx</span>. Show report from RPC: revenue, obligations, events list. "Return to civilian life" → <code>/dashboard</code>.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Needs restore.</strong> After return, needs widget is no longer paused. Civilian state restored from <code>save_states</code>.</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Milestone</span><p>Full historical flow works. Needs pause and restore. Assignment history preserved.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w2">
+        <button class="day-head">
+          <span class="day-num">D12</span>
+          <div class="day-title"><h4>Progression + settings + save/load</h4><p>Ladder display. Save + load wired to save_states. Presence subscription.</p></div>
+          <span class="day-tag build">Build</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Progression page.</strong> <span class="file-ref">app/(game)/progression/page.tsx</span>. 7 ladder steps from prototype. Display "You are here" at current step. Authority cards at bottom.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Save game.</strong> In settings, "Save Game" button. Write current state (character, needs, wallet) to <code>save_states</code>. Auto-save every 60 seconds from dashboard.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Load game.</strong> On dashboard load, check <code>save_states</code>. If exists and updated_at > character.created_at, offer "Resume" card.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Presence.</strong> <span class="file-ref">hooks/useRealtime.ts</span>. Subscribe to <code>election:{id}:presence</code> channel. Update "X online" count in TopBar. Fallback to static "24" if channel fails.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Settings page.</strong> Theme toggle (Classic/Night), opacity slider, save button, sign out. All ported from prototype.</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Milestone</span><p>Save/load round trip works. Progression ladder displays. Presence count is live.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w2">
+        <button class="day-head">
+          <span class="day-num">D13</span>
+          <div class="day-title"><h4>Integration + bug bash</h4><p>Full play-through. Accessibility pass. Mobile responsive check. Fix all P0 bugs.</p></div>
+          <span class="day-tag integration">Integration</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Full play-through.</strong> Signup → assessment → life goal → character → dashboard → hub → banking → business → vote → receipt → results → policy → historical → return → progression → settings → sign out → sign back in → state preserved.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Accessibility pass.</strong> Keyboard nav on every form. Focus ring visible. aria-label on icon buttons. Modal focus trap. Color contrast ≥ WCAG AA.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Mobile responsive.</strong> Dashboard, banking, business, vote, results must work at 375px width. 3D hub is desktop-only — show a note on mobile.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Fix all P0 bugs.</strong> Re-run play-through. Commit.</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Milestone</span><p>No P0 bugs. All critical paths work. Ready for production deploy.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w2">
+        <button class="day-head">
+          <span class="day-num">D14</span>
+          <div class="day-title"><h4>Production deploy</h4><p>Production Vercel. Production env vars. Smoke test on prod URL. Tag v1.0.0-alpha.</p></div>
+          <span class="day-tag integration">Integration</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Production env.</strong> Create production Vercel project. Wire production Supabase URL + anon key. Verify domain.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Smoke test on prod.</strong> Full play-through against production URL. Every route must load. Every RPC must work.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Sentry + PostHog.</strong> Verify events land in production dashboards. Check no spam or PII leaks.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Tag.</strong> <code>v1.0.0-alpha</code>. Write 1-page "what shipped" note for QA.</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Week 2 gate</span><p>Production URL live with real signup. Week 3 testing can begin against production.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEK 3 -->
+    <section class="section" id="week3">
+      <div class="section-head">
+        <div class="kicker">Section 09 · Days 15–21</div>
+        <h2>Week 3 — Testing</h2>
+        <p>No new features. Functional tests, bug fixes, performance, accessibility, load. Release candidate, then v1.0.0.</p>
+      </div>
+
+      <div class="day" data-week="w3">
+        <button class="day-head">
+          <span class="day-num">D15</span>
+          <div class="day-title"><h4>Functional testing</h4><p>Test every user journey. Record pass/fail with repro steps.</p></div>
+          <span class="day-tag test">Test</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Auth.</strong> Signup, signin, wrong password, expired session, duplicate email.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Onboarding.</strong> Assessment 4 questions, result persists, life goal selection, character name validation.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Dashboard.</strong> All stats load, activity feed, needs decay.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Hub.</strong> R3F renders, labels clickable, presence updates.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Elections.</strong> Vote once, reject double vote, closed election, receipt.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Policy.</strong> Enact, approval changes, persists across reload.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Banking.</strong> Transfer within limit, over limit, insufficient balance, TXN ID format, history persists.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Business.</strong> Create, 3 managers, 4th rejected, alerts display.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Historical.</strong> Invite → accept → mission → return. Needs restored.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Settings.</strong> Theme, opacity, save/load round trip.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Audit.</strong> Every critical write has an audit_log row (coordinate with backend to verify).</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Output</span><p>Complete test checklist with P0/P1/P2 bug classifications.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w3">
+        <button class="day-head">
+          <span class="day-num">D16</span>
+          <div class="day-title"><h4>Bug fixes + regression</h4><p>Fix every P0 and P1. Re-run test checklist. Document what remains.</p></div>
+          <span class="day-tag test">Test</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Fix UI bugs.</strong> Broken states, error handling, spinners, focus handling.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Fix state bugs.</strong> Stale caches, double-fetch, R3F memory leaks.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Re-test.</strong> Run the Day 15 checklist again. Any fix that breaks another test is not done.</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Deliverable</span><p>At most 3 known bugs remaining. All documented in a bug list.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w3">
+        <button class="day-head">
+          <span class="day-num">D17</span>
+          <div class="day-title"><h4>Security testing (joint with backend)</h4><p>Verify frontend never bypasses the RPC contract.</p></div>
+          <span class="day-tag test">Test</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Grep audit.</strong> Search codebase for <code>.from('votes')</code>, <code>.from('audit_log')</code>, <code>.from('rate_limits')</code>. Must return 0 results. If any, fix immediately.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>DevTools audit.</strong> Open browser DevTools, watch Network tab on vote. Verify only <code>/rpc/cast_vote</code> is called, not <code>/rest/v1/votes</code>. Same for transfers.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Direct attack.</strong> In browser console, run <code>supabase.from('votes').insert({...})</code>. Must return 0 rows or permission error. Same for <code>wallets</code>, <code>managers</code>, <code>audit_log</code>.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Log out attack.</strong> Sign out, then run any RPC. Must return "not authenticated" or "session expired".</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Gate</span><p>Frontend never bypasses the contract. Any failure is P0 — blocks release.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w3">
+        <button class="day-head">
+          <span class="day-num">D18</span>
+          <div class="day-title"><h4>Performance + accessibility</h4><p>FPS, page load, bundle size, contrast, keyboard nav.</p></div>
+          <span class="day-tag test">Test</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>3D hub FPS.</strong> Open Chrome DevTools → Performance tab. Record 10 seconds on hub. Target ≥30 FPS on mid-range laptop.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Page load.</strong> Dashboard → first meaningful paint <2s. Use Lighthouse.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Bundle size.</strong> Check R3F chunk. If >500KB gzipped, look for tree-shaking opportunities.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Accessibility.</strong> Keyboard nav on every form. Tab order. Focus traps in modals. aria-labels. Color contrast ≥ WCAG AA.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>prefers-reduced-motion.</strong> Toggle the OS setting. Verify transitions don't run. Verify vote bar animation skips.</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Deliverable</span><p>Performance + accessibility report. Fix P0 (blockers), defer P1.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w3">
+        <button class="day-head">
+          <span class="day-num">D19</span>
+          <div class="day-title"><h4>Load + resilience</h4><p>Concurrent users, race conditions, network failures.</p></div>
+          <span class="day-tag test">Test</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Concurrent votes.</strong> Coordinate with backend. 100 votes in 1 election. Verify count is correct on results page.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Concurrent transfers.</strong> 20 transfers from same account. Verify no double-spend in UI.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Network disconnect.</strong> Chrome DevTools → Network → Offline. Try to vote. Verify graceful error, no double vote on retry.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Rapid clicks.</strong> Double-click vote button. Verify only one vote, not two.</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Deliverable</span><p>Load report. Any failure: fix or document with a plan.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w3">
+        <button class="day-head">
+          <span class="day-num">D20</span>
+          <div class="day-title"><h4>Bug fixes + final polish</h4><p>Fix all P0/P1 from days 17–19. UI polish. Microcopy review. RC1.</p></div>
+          <span class="day-tag test">Test</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Fix all P0/P1.</strong> Backend and frontend together. Verify fixes don't break the security model.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>UI polish.</strong> Spacing, alignment, hover states, empty states, error states. Every screen.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Microcopy review.</strong> Verify alert cards say "for review" not "wrongdoing". Assessment says "starting circumstances". Historical says "prestige". Vote says "one vote per election".</div></li>
+            <li><div class="tsk-ico"></div><div><strong>RC1.</strong> Tag <code>v1.0.0-rc1</code>.</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Deliverable</span><p>Release candidate <strong>v1.0.0-rc1</strong>.</p></div>
+        </div>
+      </div>
+
+      <div class="day" data-week="w3">
+        <button class="day-head">
+          <span class="day-num">D21</span>
+          <div class="day-title"><h4>Production deploy + handover</h4><p>Final deploy. Tag v1.0.0. Runbook. Demo script.</p></div>
+          <span class="day-tag test">Test</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="day-body">
+          <ul class="task-list">
+            <li><div class="tsk-ico"></div><div><strong>Final deploy.</strong> Merge to main, tag <code>v1.0.0</code>, deploy to production.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Production verification.</strong> Full play-through on production. Sentry + PostHog events land. All RPCs work.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Handover docs.</strong> Screenshot every screen. Write 5-minute demo script. README with run + test instructions.</div></li>
+            <li><div class="tsk-ico"></div><div><strong>Known limitations.</strong> Document what's stubbed, what's out of scope, what's next.</div></li>
+          </ul>
+          <div class="milestone"><span class="ms-label">Final gate</span><p>v1.0.0 in production. <strong>Runbook, demo script, handover complete.</strong></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOCK -->
+    <section class="section" id="mock">
+      <div class="section-head">
+        <div class="kicker">Section 10</div>
+        <h2>Mock strategy — Days 1–2</h2>
+        <p>You will not be blocked by the backend. The contract file is published on backend's Day 1. Use it to mock. Swap to real calls on your Day 3.</p>
+      </div>
+      <div class="type-block"><span class="tc">// lib/api/mock.ts — only for Days 1–2, delete after switchover</span>
+<span class="tk">export const</span> mockCharacter: <span class="tn">Character</span> = {
+  id: <span class="str">'00000000-0000-0000-0000-000000000001'</span>,
+  account_id: <span class="str">'00000000-0000-0000-0000-000000000000'</span>,
+  name: <span class="str">'Tobi Adeyemi'</span>,
+  appearance: { skin: <span class="str">'#8a5a34'</span>, outfit: <span class="str">'#2b3a55'</span> },
+  classification: <span class="str">'LAPO'</span>,
+  life_goal: <span class="str">'Career'</span>,
+  is_active: <span class="kw">true</span>,
+  office: <span class="kw">null</span>,
+  approval: <span class="num">0</span>,
+  reputation: <span class="num">48</span>,
+  created_at: <span class="str">'2026-01-01T00:00:00Z'</span>,
+}
+
+<span class="tc">// lib/api/character.ts — real implementation</span>
+<span class="tk">import</span> { supabase } <span class="tk">from</span> <span class="str">'@/lib/supabase/client'</span>
+
+<span class="tk">export async function</span> <span class="fn">getCharacter</span>() {
+  <span class="tk">const</span> { data: { user } } = <span class="kw">await</span> supabase.auth.getUser()
+  <span class="tk">if</span> (!user) <span class="kw">throw new</span> <span class="tn">Error</span>(<span class="str">'Not authenticated'</span>)
+
+  <span class="tk">const</span> { data, error } = <span class="kw">await</span> supabase
+    .from(<span class="str">'characters'</span>)
+    .select(<span class="str">'*'</span>)
+    .eq(<span class="str">'account_id'</span>, user.id)
+    .eq(<span class="str">'is_active'</span>, <span class="kw">true</span>)
+    .single()
+
+  <span class="tk">if</span> (error) <span class="kw">throw</span> error
+  <span class="tk">return</span> data <span class="tk">as</span> <span class="tn">Character</span>
+}</div>
+    </section>
+
+    <!-- QA -->
+    <section class="section" id="qa">
+      <div class="section-head">
+        <div class="kicker">Section 11</div>
+        <h2>QA checklist — hand to QA on Day 14</h2>
+        <p>Every item must pass before production release. Items marked P0 block release.</p>
+      </div>
+      <div class="type-block" style="line-height:1.9">
+<span class="tc">// auth</span>
+[ ] Sign up with valid email → lands on assessment
+[ ] Sign up with duplicate email → error toast
+[ ] Sign in with wrong password → error toast
+[ ] Sign out → redirected to /login
+[ ] Expired session → redirected to /login
+
+<span class="tc">// onboarding</span>
+[ ] Assessment 4 questions → LAPO or NEPO result shows
+[ ] Life goal 5 cards → selection saves
+[ ] Character name required
+[ ] Character created → redirects to dashboard
+
+<span class="tc">// dashboard</span>
+[ ] Shows name, classification, life goal
+[ ] Cash + bank balances correct
+[ ] Businesses count correct
+[ ] Needs decay visibly over 30s
+
+<span class="tc">// hub</span>
+[ ] R3F renders 4 buildings
+[ ] Labels are clickable
+[ ] Needs widget collapsible
+[ ] Presence count shows
+
+<span class="tc">// banking</span>
+[ ] Transfer $10,000 → success, TXN ID shown
+[ ] Transfer $250,000 → rejected (over limit)
+[ ] Transfer $999,999 → rejected (insufficient)
+[ ] History shows new transaction
+
+<span class="tc">// business</span>
+[ ] Create business → appears in list
+[ ] Appoint 3 managers → capacity 3/3
+[ ] 4th appointment → rejected with exact error
+[ ] Fire manager → capacity drops
+
+<span class="tc">// voting</span>
+[ ] Vote → confirmation modal shows candidate name
+[ ] Confirm → receipt shows with V-XXXXXXXX code
+[ ] Try to vote again → rejected
+[ ] Results page shows vote tallies
+
+<span class="tc">// policy</span>
+[ ] Select policy → enact button enables
+[ ] Confirm → approval updates
+[ ] Reload → approval persists
+
+<span class="tc">// historical</span>
+[ ] Accept invite → transition confirm
+[ ] Confirm → mission page loads, needs paused
+[ ] Complete mission → return report shows
+[ ] Return to dashboard → needs resume
+
+<span class="tc">// security (P0 — all must pass)</span>
+[ ] No client code calls .from('votes')
+[ ] No client code calls .from('audit_log')
+[ ] No client code calls .from('rate_limits')
+[ ] DevTools: vote calls /rpc/cast_vote only
+[ ] DevTools: transfer calls /rpc/create_transfer only
+[ ] Direct insert into votes returns 0 rows
+[ ] Direct update into wallets fails
+[ ] Logout RPC fails
+
+<span class="tc">// accessibility</span>
+[ ] Every form is keyboard navigable
+[ ] Focus ring visible on every interactive element
+[ ] Modals trap focus
+[ ] aria-label on icon buttons
+[ ] Vote confirmation reads candidate name for screen reader
+
+<span class="tc">// performance</span>
+[ ] Hub FPS ≥30 on mid-range laptop
+[ ] Dashboard FCP <2s
+[ ] No console errors on any route
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+document.querySelectorAll('.day-head').forEach(btn => {
+  btn.addEventListener('click', () => btn.closest('.day').classList.toggle('expanded'));
+});
+document.querySelectorAll('.day').forEach(d => d.classList.add('expanded'));
+
+const navLinks = document.querySelectorAll('.nav a');
+const sections = [...document.querySelectorAll('section[id]')];
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.nav a[href="#${entry.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+sections.forEach(s => observer.observe(s));
+
+const sidebar = document.getElementById('sidebar');
+const mobileBtn = document.getElementById('mobileNavBtn');
+mobileBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+document.querySelectorAll('.nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    if (window.innerWidth <= 1024) sidebar.classList.remove('open');
+  });
+});
+document.addEventListener('click', e => {
+  if (window.innerWidth <= 1024 && !sidebar.contains(e.target) && !mobileBtn.contains(e.target)) {
+    sidebar.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
